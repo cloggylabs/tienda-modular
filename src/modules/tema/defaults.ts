@@ -39,5 +39,23 @@ export const POCHI_THEME: Theme = {
   art: 'voxel-stack',
 };
 
+/** Tema de Cloggy Labs: los cuatro colores de la ranita (verde, crema, oscuro y coral). */
+export const CLOGGY_THEME: Theme = {
+  colors: {
+    ink: '#2b2430', // pupilas
+    canvas: '#fffbf2', // papel crema
+    surface: '#fff3d6', // barriga
+    band: '#cdeeb4', // verde claro
+    season: '#b4324f', // frambuesa
+    onSeason: '#fffbf2',
+    cta: '#ff8a6b', // mejillas
+    accent: '#7ec850', // piel
+  },
+  fonts: { body: 'rubik', display: 'rubik', badge: 'rubik' },
+  shape: { radiusButtons: 24, radiusImages: 28 },
+  type: { displayTracking: -0.03, displayLeading: 1, italicAccent: false },
+  art: 'cloggy-frog',
+};
+
 /** Respaldo si el tema guardado de una tienda llegara a ser inválido. */
 export const DEFAULT_THEME = ARTELICAT_THEME;

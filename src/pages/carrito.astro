@@ -7,6 +7,7 @@ import { formatCOP } from '../modules/catalogo/format';
 import { listActiveProductsByIds } from '../modules/catalogo/repo';
 import { entryKey, readCart, resolveCart, setQuantity, toEntries, writeCart } from '../modules/pedidos/cart';
 import { checkoutConfig } from '../modules/tiendas/settings';
+import { trackEvent } from '../modules/tiendas/tracking';
 
 const db = getDb();
 const store = Astro.locals.store!;
@@ -29,7 +30,7 @@ if (Astro.request.method === 'POST') {
     const current = entries.find((e) => entryKey(e) === entryKey(target))?.quantity ?? 0;
     entries = setQuantity(entries, target, current + quantity);
     writeCart(Astro.cookies, store.id, entries, secure);
-    return Astro.redirect('/carrito?agregado=1');
+    return Astro.redirect(`/carrito?agregado=${encodeURIComponent(entryKey(target))}`);
   }
 
   // Botones de cada línea: sumar, restar o quitar.
@@ -47,10 +48,12 @@ const cart = await resolveCart(db, store.id, readCart(Astro.cookies, store.id));
 if (cart.changed) writeCart(Astro.cookies, store.id, toEntries(cart.lines), secure);
 const config = checkoutConfig(store.settings);
 const added = Astro.url.searchParams.has('agregado');
+const addedLine = cart.lines.find((l) => l.key === Astro.url.searchParams.get('agregado'));
+const event = addedLine && trackEvent('AddToCart', addedLine.unitPrice, [addedLine.product.id]);
 const freeMissing = config.freeShippingFrom && cart.subtotal < config.freeShippingFrom ? config.freeShippingFrom - cart.subtotal : 0;
 ---
 
-<StoreLayout title={`Carrito — ${store.name}`}>
+<StoreLayout title={`Carrito — ${store.name}`} event={event}>
   <section class="band head">
     <Badge>{store.name}</Badge>
     <h1 class="heading">Tu carrito</h1>
@@ -130,6 +133,11 @@ const freeMissing = config.freeShippingFrom && cart.subtotal < config.freeShippi
     }
   </section>
 </StoreLayout>
+
+<script>
+  // Recargar no debe repetir el aviso ni la medición de «agregado».
+  if (location.search.includes('agregado=')) window.addEventListener('load', () => history.replaceState(null, '', '/carrito'));
+</script>
 
 <style>
   .head {

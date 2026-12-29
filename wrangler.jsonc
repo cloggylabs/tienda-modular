@@ -1,5 +1,5 @@
-// Un solo código, dos workers: cada tienda se publica en su propio subdominio gratuito *.workers.dev
-// y ambas comparten la misma base de datos D1. Con dominio propio, la tienda se resuelve por hostname
+// Un solo código, tres workers: cada tienda se publica en su propio subdominio gratuito *.workers.dev
+// y todas comparten la misma base de datos D1. Con dominio propio, la tienda se resuelve por hostname
 // (tabla store_domains) y DEFAULT_STORE queda solo como respaldo.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -27,6 +27,23 @@
       "name": "pochi-craft-3d",
       "vars": {
         "DEFAULT_STORE": "pochi-craft-3d"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "tienda-modular",
+          "database_id": "b36e4f7a-9323-4f2d-bdca-68ac51857692",
+          "migrations_dir": "db/migrations"
+        }
+      ],
+      "r2_buckets": [
+        { "binding": "MEDIA", "bucket_name": "tienda-modular-media" }
+      ]
+    },
+    "cloggy": {
+      "name": "cloggy-labs",
+      "vars": {
+        "DEFAULT_STORE": "cloggy-labs"
       },
       "d1_databases": [
         {

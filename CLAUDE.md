@@ -1,6 +1,6 @@
 # Tienda modular — guía para Claude
 
-Ecommerce multi-tienda (Artelicat y Pochi Craft 3D) en Astro 7 + Cloudflare Workers + D1 + Drizzle. Todo el contenido visible va en español de Colombia; es un emprendimiento de una persona natural.
+Ecommerce multi-tienda (Artelicat, Pochi Craft 3D y Cloggy Labs) en Astro 7 + Cloudflare Workers + D1 + Drizzle. Todo el contenido visible va en español de Colombia; es un emprendimiento de una persona natural.
 
 **Al retomar, lee primero `ESTADO.md`:** qué está hecho y publicado, decisiones tomadas, pendientes y siguiente fase.
 
@@ -30,6 +30,7 @@ Ecommerce multi-tienda (Artelicat y Pochi Craft 3D) en Astro 7 + Cloudflare Work
 - Cada worker se llama igual que el slug de su tienda: `storeLinker()` usa eso para armar enlaces `*.workers.dev` desde el panel.
 - Los comprobantes son privados: R2 bajo `comprobantes/`, servidos solo por la ruta del panel. `/media` únicamente sirve `tiendas/…`.
 - Pruebas con Playwright en `astro dev`: la barra de desarrollo de Astro tiene su propio DOM y Playwright busca dentro; usa selectores específicos (`li.item`, ids).
+- La dirección `/pedido/<clave>` es secreta: nunca cargues ahí scripts de terceros (`canTrack()`).
 
 ## Comandos
 - `npm run dev` · `npm run build` (incluye `astro check`) · `npm run db:reset:local`

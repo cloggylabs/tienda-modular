@@ -12,7 +12,7 @@ import AdminLayout from '../../../../layouts/AdminLayout.astro';
 import Errors from '../../../../components/admin/Errors.astro';
 import { getDb } from '../../../../lib/db';
 import { getStoreBySlug, updateTheme } from '../../../../modules/tiendas/repo';
-import { ARTELICAT_THEME, DEFAULT_THEME, POCHI_THEME } from '../../../../modules/tema/defaults';
+import { ARTELICAT_THEME, CLOGGY_THEME, DEFAULT_THEME, POCHI_THEME } from '../../../../modules/tema/defaults';
 import {
   ART_OPTIONS,
   COLOR_KEYS,
@@ -31,7 +31,7 @@ const db = getDb();
 const store = await getStoreBySlug(db, Astro.params.slug!);
 if (!store) return new Response(null, { status: 404 });
 
-const ORIGINAL: Record<string, Theme> = { artelicat: ARTELICAT_THEME, 'pochi-craft-3d': POCHI_THEME };
+const ORIGINAL: Record<string, Theme> = { artelicat: ARTELICAT_THEME, 'pochi-craft-3d': POCHI_THEME, 'cloggy-labs': CLOGGY_THEME };
 const original = ORIGINAL[store.slug] ?? DEFAULT_THEME;
 
 const stored = validateTheme(store.theme);

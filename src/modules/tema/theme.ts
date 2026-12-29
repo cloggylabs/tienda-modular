@@ -45,6 +45,7 @@ export const FONT_ROLE_LABELS: Record<FontRole, string> = {
 export const ART_OPTIONS = {
   'layer-heart': 'Corazón de capas',
   'voxel-stack': 'Bloques de vóxeles',
+  'cloggy-frog': 'Ranita Cloggy',
   none: 'Sin ilustración',
 } as const;
 export type ArtKey = keyof typeof ART_OPTIONS;

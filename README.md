@@ -1,6 +1,6 @@
 # Tienda modular
 
-Un solo código para varias tiendas: **Artelicat** (impresión 3D y papelería inspirada en BTS) y **Pochi Craft 3D** (impresión 3D inspirada en Minecraft). Cada tienda tiene su contenido, su tema y su dominio, y todas se administran desde el mismo panel en `/admin`.
+Un solo código para varias tiendas: **Artelicat** (impresión 3D y papelería inspirada en BTS) **Pochi Craft 3D** (impresión 3D inspirada en Minecraft) y **Cloggy Labs** (lámparas, alcancías y objetos útiles impresos en 3D). Cada tienda tiene su contenido, su tema y su dominio, y todas se administran desde el mismo panel en `/admin`.
 
 Hecho con [Astro](https://astro.build) sobre Cloudflare Workers, base de datos D1 y [Drizzle](https://orm.drizzle.team).
 
@@ -88,6 +88,19 @@ El panel arma el formulario solo a partir de esa lista de campos.
 - **Envío:** al marcar «En camino» se piden la transportadora (con sugerencias: Servientrega, Interrapidísimo, Coordinadora…) y el número de guía, opcional para un mensajero propio. Se pueden corregir después en la tarjeta *Envío* del pedido.
 - **Avisos a la clienta:** sin dominio propio no hay correo automático, así que después de cada cambio de estado el panel muestra «Avisarle por WhatsApp» con un mensaje listo para ese estado (`customerUpdateMessage()`): confirmado, en preparación, en camino con transportadora y guía (y el valor a pagar si es contra entrega), entregado, cancelado o comprobante rechazado. El botón «Escribirle por WhatsApp» lleva siempre el mensaje del estado actual.
 - **Stock:** al confirmar el pedido se descuenta de los productos con stock (de la variante si la tiene) y al cancelarlo se devuelve; los hechos por pedido no se tocan. Cada línea guarda en `stock_taken` cuánto se descontó: si no alcanzaba se toma lo que haya (nunca queda negativo) y al cancelar se devuelve exactamente eso. Antes de confirmar, el pedido avisa si el stock de hoy no alcanza. Todo pasa en el mismo `db.batch` que el cambio de estado, y `orders.stock_applied` evita descontar dos veces (doble clic, reabrir y volver a confirmar). Los pedidos confirmados antes de la Fase 5 no descontaron stock y al cancelarlos no devuelven nada.
+
+## Datos personales y anuncios
+
+- **Datos personales** (*Ajustes generales*): al activarlo se publica `/privacidad` y el checkout exige autorizar el tratamiento de datos; la fecha queda en `orders.privacy_accepted_at`. Cloggy Labs lo trae activo. Si cambia el texto, actualiza `PRIVACY_UPDATED`.
+- **Píxel de Meta** (*Ajustes generales → Anuncios*): con el número guardado mide `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout` y `Purchase` (al crear el pedido, no al confirmar el pago; valor sin envío). Va en modo manual (`autoConfig` apagado) y no se carga en vista previa ni en `/pedido/…`, porque esa dirección es la clave del pedido: la compra se mide en `/gracias`, que luego redirige.
+
+## Publicar solo Cloggy Labs
+
+```sh
+npm run db:migrate:remote   # 0006: columna nueva y opcional, no afecta a las otras tiendas
+npm run db:seed:remote      # crea la tienda; no toca las que ya existen
+npm run deploy:cloggy
+```
 
 ## Fotos
 

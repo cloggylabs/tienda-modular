@@ -1,5 +1,8 @@
 // Datos de contacto y textos fijos de cada tienda. Se editan desde el panel (Ajustes generales).
 
+import { PRIVACY_CONTACT_MAX } from './privacy.ts';
+import { PIXEL_ID } from './tracking.ts';
+
 export interface NavLink {
   label: string;
   href: string;
@@ -33,6 +36,12 @@ export interface StoreSettings {
   shippingZones?: ShippingZone[];
   /** Envío gratis desde este subtotal (COP). */
   freeShippingFrom?: number | null;
+  /** Id del píxel de Meta (solo dígitos); vacío = sin medición. */
+  metaPixelId?: string;
+  /** Publica /privacidad y pide la autorización de datos al finalizar la compra. */
+  privacyEnabled?: boolean;
+  /** Responsable de los datos: nombre, dirección y correo. */
+  privacyContact?: string;
 }
 
 export const PAYMENT_OPTIONS = ['Bre-B', 'Transferencia bancaria', 'Efectivo contra entrega'] as const;
@@ -124,6 +133,11 @@ export function validateSettings(input: Partial<StoreSettings>): { ok: true; set
   const freeShippingFrom = input.freeShippingFrom ?? null;
   if (freeShippingFrom !== null && !price(freeShippingFrom)) errors.push('Envío gratis desde: escribe un valor en pesos o déjalo vacío.');
 
+  const metaPixelId = String(input.metaPixelId ?? '').trim();
+  if (metaPixelId && !PIXEL_ID.test(metaPixelId)) errors.push('Píxel de Meta: escribe solo el número, sin el código.');
+  const privacyContact = String(input.privacyContact ?? '').trim();
+  if (privacyContact.length > PRIVACY_CONTACT_MAX) errors.push(`Responsable de los datos: máximo ${PRIVACY_CONTACT_MAX} caracteres.`);
+
   if (errors.length) return { ok: false, errors };
   return {
     ok: true,
@@ -138,6 +152,9 @@ export function validateSettings(input: Partial<StoreSettings>): { ok: true; set
       transferInstructions,
       shippingZones: cleanZones(zones),
       freeShippingFrom,
+      metaPixelId,
+      privacyEnabled: input.privacyEnabled === true,
+      privacyContact,
     },
   };
 }

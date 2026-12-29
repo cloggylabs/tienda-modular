@@ -1,0 +1,86 @@
+---
+// Política de tratamiento de datos (Ley 1581 de 2012). Solo existe si la tienda la activa en el panel.
+import StoreLayout from '../layouts/StoreLayout.astro';
+import Badge from '../components/store/Badge.astro';
+import { PRIVACY_UPDATED, privacyConfig } from '../modules/tiendas/privacy';
+import { pixelId } from '../modules/tiendas/tracking';
+import { formatPhone } from '../modules/pedidos/format';
+
+const store = Astro.locals.store!;
+const privacy = privacyConfig(store.settings);
+if (!privacy.enabled) return Astro.rewrite('/404');
+const phone = formatPhone(store.settings.whatsapp);
+const ads = pixelId(store.settings) !== null;
+---
+
+<StoreLayout title={`Tratamiento de datos — ${store.name}`} description={`Cómo ${store.name} usa y protege tus datos personales.`}>
+  <section class="band policy">
+    <Badge>{store.name}</Badge>
+    <h1 class="heading">Tratamiento de datos personales</h1>
+
+    <h2 class="heading-sm">Quién responde por tus datos</h2>
+    <p class="contact">{privacy.contact || store.name}</p>
+    <p>WhatsApp: {phone}. Este es también el canal para consultas y reclamos sobre tus datos.</p>
+
+    <h2 class="heading-sm">Qué datos pedimos y para qué</h2>
+    <p>
+      Al hacer un pedido pedimos tu nombre, celular, dirección de entrega y, si quieres, tu correo. Si pagas por transferencia,
+      también guardamos el comprobante que subes. Los usamos para preparar, cobrar y entregar tu pedido, avisarte cómo va,
+      atender garantías y reclamos, y cumplir obligaciones legales.
+    </p>
+    <p>
+      Compartimos con la transportadora solo lo necesario para la entrega. La tienda y sus datos están alojados en
+      Cloudflare, que puede guardarlos en servidores fuera de Colombia. No vendemos tus datos.
+    </p>
+    {
+      ads && (
+        <p>
+          Usamos el píxel de Meta para medir nuestros anuncios. Le informa a Meta las páginas y los productos que visitas y el
+          valor de tu compra, y puede usar cookies. No le enviamos tu nombre, celular ni dirección. Puedes bloquear estas cookies
+          en tu navegador.
+        </p>
+      )
+    }
+
+    <h2 class="heading-sm">Tus derechos</h2>
+    <ul>
+      <li>Conocer, actualizar y corregir tus datos.</li>
+      <li>Pedir prueba de la autorización que nos diste y saber qué uso les hemos dado.</li>
+      <li>Pedir que los eliminemos o retirar tu autorización, salvo que debamos conservarlos por ley.</li>
+      <li>Consultarlos gratis y presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+    </ul>
+
+    <h2 class="heading-sm">Cómo ejercerlos</h2>
+    <p>
+      Escríbenos con tu nombre, el número del pedido y lo que necesitas. Respondemos las consultas en máximo 10 días hábiles y
+      los reclamos en máximo 15 días hábiles.
+    </p>
+
+    <h2 class="heading-sm">Vigencia</h2>
+    <p>
+      Esta política rige desde el {PRIVACY_UPDATED}. Conservamos los datos mientras sean necesarios para tu pedido, sus
+      garantías y nuestras obligaciones legales.
+    </p>
+  </section>
+</StoreLayout>
+
+<style>
+  .policy {
+    display: grid;
+    gap: var(--spacing-16);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .policy h2 {
+    margin-top: var(--spacing-16);
+  }
+  .policy ul {
+    display: grid;
+    gap: var(--spacing-8);
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  .contact {
+    white-space: pre-line;
+  }
+</style>

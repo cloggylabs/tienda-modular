@@ -4,6 +4,7 @@ import Icon from '../../../components/store/Icon.astro';
 import SmartLink from '../../../components/store/SmartLink.astro';
 import LayerHeart from '../../../components/store/LayerHeart.astro';
 import VoxelStack from '../../../components/store/VoxelStack.astro';
+import CloggyFrog from '../../../components/store/CloggyFrog.astro';
 import { validateTheme } from '../../tema/theme';
 import type { HeroProps } from '../blocks';
 
@@ -35,6 +36,7 @@ const art = checked.ok ? checked.theme.art : 'none';
   </div>
   {art === 'layer-heart' && <LayerHeart class="art" />}
   {art === 'voxel-stack' && <VoxelStack class="art" />}
+  {art === 'cloggy-frog' && <CloggyFrog class="art" />}
 </section>
 
 <style>
