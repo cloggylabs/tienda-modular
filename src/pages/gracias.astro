@@ -1,0 +1,44 @@
+---
+// Paso intermedio tras confirmar, solo en tiendas con píxel: mide la compra en una dirección sin la
+// clave del pedido y sigue sola a la página del pedido.
+import StoreLayout from '../layouts/StoreLayout.astro';
+import Badge from '../components/store/Badge.astro';
+import { getDb } from '../lib/db';
+import { orderCode } from '../modules/pedidos/format';
+import { getOrderByToken, listOrderItems } from '../modules/pedidos/repo';
+import { PURCHASE_COOKIE, trackEvent } from '../modules/tiendas/tracking';
+
+const db = getDb();
+const store = Astro.locals.store!;
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+
+const order = await getOrderByToken(db, store.id, Astro.cookies.get(PURCHASE_COOKIE)?.value ?? '');
+if (!order) return Astro.redirect('/');
+const items = await listOrderItems(db, order.id);
+const event = trackEvent('Purchase', order.subtotal, items.map((i) => i.productId), `pedido-${store.id}-${order.number}`);
+---
+
+<StoreLayout title={`Pedido recibido — ${store.name}`} event={event}>
+  <section class="band thanks">
+    <Badge>Pedido {orderCode(order)}</Badge>
+    <h1 class="heading">¡Pedido recibido!</h1>
+    <p class="body-lg">Te llevamos a la página de tu pedido.</p>
+    <a class="btn btn-primary" href={`/pedido/${order.token}`} id="ver-pedido">Ver mi pedido</a>
+  </section>
+</StoreLayout>
+
+<script>
+  // Un momento para que salga la medición. Sin JavaScript queda el botón.
+  const link = document.querySelector<HTMLAnchorElement>('#ver-pedido');
+  if (link) setTimeout(() => location.replace(link.href), 1500);
+</script>
+
+<style>
+  .thanks {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-24);
+    text-align: center;
+  }
+</style>

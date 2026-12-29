@@ -210,6 +210,8 @@ export const orders = sqliteTable(
     receiptKey: text('receipt_key'),
     receiptType: text('receipt_type'),
     receiptAt: integer('receipt_at', { mode: 'timestamp' }),
+    /** Cuándo autorizó el tratamiento de sus datos (prueba de la autorización); null = la tienda no la pedía. */
+    privacyAcceptedAt: integer('privacy_accepted_at', { mode: 'timestamp' }),
     adminNote: text('admin_note').notNull().default(''),
     /** Transportadora y número de guía, se piden al marcar «En camino». */
     carrier: text('carrier').notNull().default(''),

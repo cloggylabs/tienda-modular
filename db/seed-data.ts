@@ -1,7 +1,7 @@
-// Contenido inicial de las dos tiendas. `npm run db:seed:build` lo convierte en db/seed.sql.
+// Contenido inicial de las tiendas. `npm run db:seed:build` lo convierte en db/seed.sql.
 // El seed es idempotente: no toca una tienda que ya existe ni bloques que ya fueron creados,
 // así que se puede volver a correr sin borrar lo editado desde el panel.
-import { ARTELICAT_THEME, POCHI_THEME } from '../src/modules/tema/defaults.ts';
+import { ARTELICAT_THEME, CLOGGY_THEME, POCHI_THEME } from '../src/modules/tema/defaults.ts';
 import type { Theme } from '../src/modules/tema/theme.ts';
 import type { BlockPropsByType, BlockType } from '../src/modules/contenido/blocks.ts';
 import type { StoreSettings } from '../src/modules/tiendas/settings.ts';
@@ -214,6 +214,87 @@ export const seedStores: SeedStore[] = [
             { title: 'Recíbelo', body: 'Revisamos y empacamos cada pieza a mano, y te enviamos la guía de tu paquete.' },
           ],
           cta: { to: 'whatsapp', label: 'Hacer mi pedido' },
+        },
+      },
+    ],
+  },
+  {
+    slug: 'cloggy-labs',
+    name: 'Cloggy Labs',
+    tagline: 'Lámparas, alcancías y objetos útiles impresos en 3D.',
+    description:
+      'Cloggy Labs: lámparas, alcancías y objetos para tu escritorio, diseñados e impresos en 3D en Colombia. Pagos por Bre-B o transferencia y envíos a todo el país.',
+    settings: {
+      // Número de ejemplo: el real se escribe en el panel (este repositorio es público).
+      whatsapp: '573000000000',
+      whatsappMessage: '¡Hola Cloggy Labs! 🐸 Quiero hacer un pedido.',
+      instagram: '',
+      payments: ['Bre-B', 'Transferencia bancaria'],
+      nav: [
+        { label: 'Qué hacemos', href: '/#hacemos' },
+        { label: 'Cómo comprar', href: '/#como-comprar' },
+      ],
+      legalNotice: 'Cloggy Labs es un emprendimiento independiente. Todos los diseños son originales.',
+      footerNote: 'Hecho en Colombia 🐸',
+      // Sin destinos: el envío sale «por confirmar» hasta que se definan los costos en el panel.
+      transferInstructions: '',
+      shippingZones: [],
+      privacyEnabled: true,
+      freeShippingFrom: null,
+    },
+    theme: CLOGGY_THEME,
+    blocks: [
+      {
+        type: 'hero',
+        props: {
+          badge: 'Impresión 3D hecha en Colombia',
+          title: 'Objetos con buena vibra',
+          titleAccent: 'para tu espacio.',
+          body: 'Lámparas, alcancías y accesorios de escritorio con diseño propio. Los imprimimos capa por capa y los revisamos a mano.',
+          primary: { to: 'url', label: 'Ver el catálogo', href: '/catalogo' },
+          secondary: { to: 'whatsapp', label: 'Escribir por WhatsApp' },
+        },
+      },
+      {
+        type: 'promo',
+        props: {
+          badge: 'Colección de San Valentín',
+          title: 'Un regalo hecho para dos.',
+          body: 'Cloggy Enamorada, lámparas en estilo pixel y alcancías para ahorrar en pareja. Haz tu pedido hasta el 4 de febrero.',
+          cta: { to: 'url', label: 'Ver el catálogo', href: '/catalogo' },
+          startsAt: '2027-01-25T00:00:00-05:00',
+          until: '2027-02-04T23:59:59-05:00',
+        },
+      },
+      {
+        type: 'products',
+        props: { badge: 'Destacados', title: 'Los favoritos de Cloggy.', source: 'featured', limit: 6, linkLabel: 'Ver todo el catálogo' },
+      },
+      {
+        type: 'split',
+        props: {
+          anchor: 'hacemos',
+          badge: 'Pedidos especiales',
+          title: '¿Tienes una idea? La imprimimos.',
+          body: 'Cuéntanos qué necesitas, de qué tamaño y en qué color. Te enviamos una cotización antes de empezar.',
+          items: ['Lámparas en estilo pixel', 'Alcancías', 'Soportes y organizadores', 'Piezas a la medida'],
+          link: { to: 'whatsapp', label: 'Cotizar una pieza', message: '¡Hola Cloggy Labs! 🐸 Quiero cotizar una pieza a la medida.' },
+          image: { alt: 'Piezas de Cloggy Labs impresas en 3D', label: 'Piezas a la medida' },
+          tone: 'surface',
+        },
+      },
+      {
+        type: 'how_to_buy',
+        props: {
+          anchor: 'como-comprar',
+          badge: 'Cómo comprar',
+          title: 'Tres pasos y es tuyo.',
+          steps: [
+            { title: 'Elige', body: 'Agrega tus piezas al carrito y escribe tus datos de envío.' },
+            { title: 'Paga', body: 'Paga por Bre-B o transferencia y sube el comprobante en la página de tu pedido.' },
+            { title: 'Recíbelo', body: 'Imprimimos, revisamos y empacamos tu pedido. Te compartimos la guía para que lo sigas.' },
+          ],
+          cta: { to: 'url', label: 'Empezar mi pedido', href: '/catalogo' },
         },
       },
     ],

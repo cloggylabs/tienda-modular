@@ -1,0 +1,47 @@
+---
+// Píxel de Meta de la tienda (Ajustes generales → Anuncios). Va en modo manual: sin autoConfig no
+// lee botones ni formularios, así que solo salen la visita y los eventos que se piden aquí.
+import type { TrackEvent } from '../../modules/tiendas/tracking';
+
+interface Props {
+  pixelId: string;
+  event?: TrackEvent;
+}
+const { pixelId, event } = Astro.props;
+const payload = JSON.stringify({ pixelId, event }).replace(/</g, '\\u003c');
+---
+
+<script type="application/json" id="meta-pixel" set:html={payload} />
+<script is:inline>
+  (function () {
+    var cfg = JSON.parse(document.getElementById('meta-pixel').textContent);
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = !0;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = !0;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set', 'autoConfig', false, cfg.pixelId);
+    fbq('init', cfg.pixelId);
+    fbq('track', 'PageView');
+    var ev = cfg.event;
+    if (!ev) return;
+    // Un evento con id (la compra) se manda una sola vez aunque recarguen la página.
+    var key = ev.id && 'px:' + ev.name + ':' + ev.id;
+    try {
+      if (key && sessionStorage.getItem(key)) return;
+      if (key) sessionStorage.setItem(key, '1');
+    } catch (_) {}
+    fbq('track', ev.name, ev.data, ev.id ? { eventID: ev.id } : undefined);
+  })();
+</script>

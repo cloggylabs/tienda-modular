@@ -15,15 +15,19 @@ import '@fontsource/rubik/500.css';
 import '@fontsource/rubik/700.css';
 import '../styles/store.css';
 import Nav from '../components/store/Nav.astro';
+import MetaPixel from '../components/store/MetaPixel.astro';
 import Footer from '../components/store/Footer.astro';
 import { themeToCss, validateTheme } from '../modules/tema/theme';
 import { DEFAULT_THEME } from '../modules/tema/defaults';
+import { canTrack, pixelId, type TrackEvent } from '../modules/tiendas/tracking';
 
 interface Props {
   title?: string;
   description?: string;
   /** URL absoluta de la imagen para compartir (og:image). */
   image?: string;
+  /** Evento para el píxel de Meta, además de la visita. */
+  event?: TrackEvent;
 }
 
 const store = Astro.locals.store!;
@@ -31,7 +35,10 @@ const {
   title = store.tagline ? `${store.name} — ${store.tagline}` : store.name,
   description = store.description,
   image,
+  event,
 } = Astro.props;
+// Ni la vista previa ni la página secreta del pedido se miden.
+const pixel = !Astro.locals.isPreview && canTrack(Astro.originPathname) ? pixelId(store.settings) : null;
 
 // El tema ya se valida al guardarlo; se valida otra vez aquí porque termina dentro de un <style>.
 const checked = validateTheme(store.theme);
@@ -59,6 +66,7 @@ const canonical = new URL(Astro.url.pathname, Astro.url.origin);
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <style set:html={themeCss}></style>
+    {pixel && <MetaPixel pixelId={pixel} event={event} />}
   </head>
   <body>
     {

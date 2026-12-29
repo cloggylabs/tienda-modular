@@ -17,7 +17,7 @@ export const TOKEN = /^[\w-]{32}$/;
  * Crea el pedido y sus líneas en un solo lote atómico. El número sale del último de la tienda
  * dentro de la misma operación, y las líneas encuentran su pedido por el token.
  */
-export async function createOrder(db: Db, storeId: number, data: CheckoutData, lines: CartLine[], subtotal: number) {
+export async function createOrder(db: Db, storeId: number, data: CheckoutData, lines: CartLine[], subtotal: number, privacyAcceptedAt: Date | null) {
   const token = newToken();
   const orderId = sql`(select id from ${orders} where ${orders.token} = ${token})`;
   const insertOrder = db.insert(orders).values({
@@ -25,6 +25,7 @@ export async function createOrder(db: Db, storeId: number, data: CheckoutData, l
     storeId,
     token,
     number: sql`(select coalesce(max(${orders.number}), 1000) + 1 from ${orders} where ${orders.storeId} = ${storeId})`,
+    privacyAcceptedAt,
     subtotal,
     total: subtotal + (data.shippingCost ?? 0),
   });

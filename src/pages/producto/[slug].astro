@@ -9,6 +9,7 @@ import { availableUnits, formatCOP, orderMessage, stockState, variantPrice } fro
 import { MAX_QUANTITY } from '../../modules/pedidos/cart';
 import { getActiveProduct, listActiveProducts, listCategories, productActiveCollections } from '../../modules/catalogo/repo';
 import { whatsappUrl } from '../../modules/tiendas/settings';
+import { trackEvent } from '../../modules/tiendas/tracking';
 
 const db = getDb();
 const store = Astro.locals.store!;
@@ -67,6 +68,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   title={`${product.name} — ${store.name}`}
   description={product.description.slice(0, 160) || `${product.name} de ${store.name}.`}
   image={product.images[0] ? origin + product.images[0] : undefined}
+  event={trackEvent('ViewContent', first.price, [product.id])}
 >
   <script type="application/ld+json" set:html={jsonLdHtml} />
   <nav class="crumbs band" aria-label="Ruta">
