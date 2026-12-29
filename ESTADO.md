@@ -62,11 +62,13 @@ En producción (Cloudflare, plan gratuito):
 - Comprobante de pago en el panel: se abre en un visor con Descargar, Abrir en pestaña nueva y cerrar (×, Esc o tocando fuera).
 - Checkout: el destino de envío se elige con tarjetas (nombre, precio y si admite contra entrega) en vez de un desplegable, que en el emulador de Chrome y con nombres largos se veía mal. El desplegable de departamento tiene el mismo alto que los demás campos en iPhone.
 
-## Cloggy Labs (rama `cloggy-labs-tienda`, sin publicar)
+## Cloggy Labs (rama `cloggy-labs-tienda`, publicada el 28 de diciembre de 2026 con datos de prueba)
+
+- https://cloggy-labs.tienda-modular.workers.dev · 6 productos «(prueba)» de `db/prueba-cloggy-labs.sql`.
 
 - Tercera tienda: tema con los colores de la ranita, ilustración propia y worker `cloggy-labs`.
 - Píxel de Meta y autorización de datos por tienda (README → «Datos personales y anuncios»). Migración 0006_privacidad.
-- Pendiente en el panel: WhatsApp real, Bre-B o cuenta, destinos de envío, responsable de los datos, número del píxel, productos y fotos.
+- Pendiente en el panel antes de abrir: WhatsApp real, Bre-B o cuenta, destinos de envío, responsable de los datos, número del píxel, productos y fotos.
 - La banda de San Valentín se muestra del 25 de enero al 4 de febrero de 2027 (fechas propuestas).
 
 ## Siguiente
